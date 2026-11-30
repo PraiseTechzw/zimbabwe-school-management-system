@@ -24,22 +24,23 @@
 | 16 | Low bandwidth and infrastructure | ❌ | ✅ OPS-05/OPS-08 | ❌ | ✅ OPS-06 (2019), OPS-09 | ⛔ | ⚠️ coverage | Partial | School-level current measurements |
 | 17 | Backup, recovery, resilience | ⚠️ OPS-01 general security | ✅ OPS-10 (safety guidance) | ❌ | ✅ OPS-06 (policy gap) | ⛔ | ⚠️ RPO/RTO | Partial | U-15 |
 | 18 | School onboarding and configuration | ✅ OPS-02 | ⚠️ OPS-03/OPS-04 snippets, OPS-06/07 | ❌ | ❌ | ⛔ | ⚠️ exact extracts | Partial | U-16 |
+| 19 | Admissions application requirements | ⚠️ LAW-02/REG-02 general child-data duties | ⚠️ ADM-01 (Form 1 boarding portal; no schema) | ⚠️ ADM-02–06 (single schools; divergent stages) | ❌ | ⛔ **none conducted** | ⚠️ reference/status syntax | Partial | U-20–U-24; `P1-R20` (#53) |
 | + | Stakeholder interviews | — | — | — | — | ⛔ **none conducted** | — | Not started | `P1-R19` |
 
 ## Evidence-class totals (topics with at least one source)
 
 | Class | Topics covered | Count |
 | --- | --- | --- |
-| LEGAL | 1, 2, 3, 4, 8, 9, 11, 12, 13, 14, 15, 17, 18 | 13 |
-| OFFICIAL | 1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 15, 16, 17, 18 | 15 |
-| DOCUMENTED PRACTICE | 1, 2, 4, 5, 6, 7, 8, 11, 12 | 9 |
+| LEGAL | 1, 2, 3, 4, 8, 9, 11, 12, 13, 14, 15, 17, 18, 19 | 14 |
+| OFFICIAL | 1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 15, 16, 17, 18, 19 | 16 |
+| DOCUMENTED PRACTICE | 1, 2, 4, 5, 6, 7, 8, 11, 12, 19 | 10 |
 | RESEARCH | 1, 2, 3, 4, 5, 8, 9, 10, 12, 15, 16, 17 | 12 |
 | INTERVIEW VALIDATED | — | **0** |
-| ASSUMPTION only | Identifier syntax, tenancy topology, code formats, RPO/RTO | 4 clusters |
+| ASSUMPTION only | Identifier syntax, tenancy topology, code formats, RPO/RTO, admissions reference/status syntax | 5 clusters |
 
 ## Gap conclusion
 
-No topic is fully closed: all 18 carry at least one unresolved question or an indexed-only source. The evidence base is sufficient to produce **PROPOSED** requirement candidates, but **not** sufficient to approve implementation requirements. Priority gaps for the next milestone are: official identifier definitions (U-06/U-07), current SDC regulations (U-03), legal applicability of CDPA licensing/breach rules (U-01/U-02), and stakeholder interviews (`P1-R19`).
+No topic is fully closed: all 19 carry at least one unresolved question or an indexed-only source. The evidence base is sufficient to produce **PROPOSED** requirement candidates, but **not** sufficient to approve implementation requirements. Priority gaps for the next milestone are: official identifier definitions (U-06/U-07), current SDC regulations (U-03), legal applicability of CDPA licensing/breach rules (U-01/U-02), stakeholder interviews (`P1-R19`), and the admissions workflow decision (U-20–U-24, `P1-R20` #53).
 
 ## Rule
 
