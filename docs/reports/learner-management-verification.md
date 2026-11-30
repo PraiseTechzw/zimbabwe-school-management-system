@@ -29,6 +29,21 @@ The PHP test suite uses the repository's in-memory SQLite test database, as asse
 
 The learner suite covers: registration and correction; validation datasets; search, pagination and wildcard escaping; server-owned field rejection; authentication and school context; explicit multi-school selection; cross-school route targets and placement references; generic `404` messages; wildcard-only permission grants and route bindings; privacy-minimised audit snapshots; no audit events for reads or rejected writes; schema, unique reference, composite foreign key and cascade behaviour.
 
+## Post-merge re-verification (2026-11-30)
+
+Conflict resolution commit `f7d760b` merged the current `origin/main` (`b70f0c8`, including the Academic Structure management UI) into this branch. The only textual conflict was in `docs/README.md`; both the merged academic-structure entry and this branch's learner entries were retained.
+
+Re-run from the isolated worktree after that merge:
+
+| Command | Exit code | Result |
+| --- | --- | --- |
+| `php artisan test` | `0` | `354 passed (1534 assertions)` |
+| `./vendor/bin/pint --test` | `0` | passed |
+| `./vendor/bin/phpstan analyse --no-progress --memory-limit=1G` | `0` | no errors |
+| `composer audit --locked` | `0` | no security vulnerability advisories found |
+
+The higher test count reflects slices merged into `main` since the original `40d6c0f` run; the learner suite itself is unchanged.
+
 ## MySQL migration and schema probe
 
 `php artisan migrate --force` ran 22 migrations on the isolated MySQL database. All reported `DONE`, including `2026_11_28_000006_create_learners_table`. `php artisan migrate:status` reports all 22 migrations as `[1] Ran`.
