@@ -13,6 +13,7 @@ use App\Http\Middleware\EnsureTenantSignedStorage;
 use App\Livewire\AcademicStructure;
 use App\Livewire\CalendarAdministration;
 use App\Livewire\Dashboard;
+use App\Livewire\LearnerManagement;
 use App\Livewire\RoleAssignments;
 use App\Livewire\SchoolSettings;
 use Illuminate\Support\Facades\Route;
@@ -44,6 +45,9 @@ Route::middleware(['auth', 'school.context'])->prefix('app')->group(function ():
     Route::get('/school-settings', SchoolSettings::class)
         ->middleware(EnsurePermission::class.':school_settings.view')
         ->name('frontend.school-settings');
+    Route::get('/learners', LearnerManagement::class)
+        ->middleware(EnsurePermission::class.':learners.view')
+        ->name('frontend.learners');
     Route::get('/roles', RoleAssignments::class)
         ->middleware(EnsurePermission::class.':roles.view')
         ->name('frontend.roles');
