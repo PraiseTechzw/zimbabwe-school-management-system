@@ -13,9 +13,9 @@ namespace App\Frontend\Contracts;
 interface LearnerManagementGateway
 {
     /**
-     * @return list<array<string, mixed>>
+     * @return array{items: list<array<string, mixed>>, page: int, last_page: int, total: int, per_page: int}
      */
-    public function list(?string $search = null): array;
+    public function list(?string $search = null, int $page = 1, int $perPage = 25): array;
 
     /**
      * @param  array<string, mixed>  $data
