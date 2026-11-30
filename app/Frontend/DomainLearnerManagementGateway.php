@@ -18,12 +18,21 @@ final class DomainLearnerManagementGateway implements LearnerManagementGateway
         private readonly UpdateLearner $updateAction,
     ) {}
 
-    public function list(): array
+    public function list(?string $search = null): array
     {
         $school = $this->context->assertCurrent();
 
-        return Learner::query()
-            ->forSchool($school)
+        $query = Learner::query()->forSchool($school);
+
+        $search = $search !== null ? trim($search) : null;
+        if ($search !== null && $search !== '') {
+            $query->where(function ($nested) use ($search): void {
+                $nested->where('full_name', 'like', '%'.$search.'%')
+                    ->orWhere('learner_reference', 'like', '%'.$search.'%');
+            });
+        }
+
+        return $query
             ->orderByDesc('id')
             ->get()
             ->map(fn (Learner $learner): array => $this->payload($learner))
