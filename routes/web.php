@@ -8,6 +8,7 @@ use App\Http\Controllers\Frontend\ModuleNoticeController;
 use App\Http\Controllers\Frontend\SchoolProfileController;
 use App\Http\Controllers\SchoolContextController;
 use App\Http\Middleware\EnsurePermission;
+use App\Livewire\AcademicStructure;
 use App\Livewire\CalendarAdministration;
 use App\Livewire\Dashboard;
 use App\Livewire\RoleAssignments;
@@ -25,10 +26,15 @@ Route::get('/login', [LoginController::class, 'show'])
 Route::middleware(['auth', 'school.context'])->prefix('app')->group(function (): void {
     Route::get('/', Dashboard::class)->name('frontend.dashboard');
     Route::get('/school', [SchoolProfileController::class, 'index'])->name('frontend.school-profile');
-    Route::get('/academic-calendar', [AcademicCalendarViewController::class, 'index'])->name('frontend.academic-calendar');
+    Route::get('/academic-calendar', [AcademicCalendarViewController::class, 'index'])
+        ->middleware(EnsurePermission::class.':academic_calendar.view')
+        ->name('frontend.academic-calendar');
     Route::get('/academic-calendar/manage', CalendarAdministration::class)
         ->middleware(EnsurePermission::class.':academic_calendar.manage')
         ->name('frontend.calendar-manage');
+    Route::get('/academic-structure', AcademicStructure::class)
+        ->middleware(EnsurePermission::class.':academic_structure.view')
+        ->name('frontend.academic-structure');
     Route::get('/school-settings', SchoolSettings::class)->name('frontend.school-settings');
     Route::get('/roles', RoleAssignments::class)->name('frontend.roles');
     Route::get('/modules/{module}', [ModuleNoticeController::class, 'show'])

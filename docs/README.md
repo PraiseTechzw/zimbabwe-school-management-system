@@ -37,9 +37,11 @@ Sprint 0 established the engineering foundation. All seven Phase 1 foundation sl
 - [Phase 1 integration tracker](github/integration-tracker.md) — verified PR, CI, board and merge states
 - [B-05 audit trail coverage review](reports/b05-audit-trail-coverage.md) — operation inventory, coverage matrix and evidence
 
-## Sprint 0 report
+## Reports
 
 - [Verification evidence](reports/sprint-0-verification.md) — actual command output and GitHub checks
+- [B-04 authorization, RBAC and tenant-isolation audit](reports/b04-authorization-rbac-tenant-audit.md) — route coverage, findings, risk register and unresolved decisions
+- [B-06 audit policy decision brief](reports/b06-audit-policy-decision-brief.md) — PROPOSED role-change and CLI/bootstrap audit decisions awaiting owner approval
 
 ## Phase 1 — Platform Foundation discovery (historical; D-08 released the execution gate)
 
@@ -54,7 +56,8 @@ Sprint 0 established the engineering foundation. All seven Phase 1 foundation sl
 - [Roles and permissions](modules/platform-foundation/roles-and-permissions.md) — merged authorization foundation for #37
 - [School settings](modules/platform-foundation/school-settings.md) — implemented backend settings mechanism for #38
 - [Audit trail](modules/platform-foundation/audit-trail.md) — append-only, privacy-minimised audit foundation for #40
-- [Academic structure](modules/academic-structure.md) — merged backend foundation, no UI
+- [Academic structure](modules/academic-structure.md) — merged configurable backend foundation with management UI in #69
+- Admissions foundation (held locally at `255ba60`; not in `main`) — unapproved backend slice; outside accepted Phase 1 scope; research tracked in [issue #53](https://github.com/PraiseTechzw/zimbabwe-school-management-system/issues/53)
 - [Research coverage matrix](research/research-coverage-matrix.md) — evidence classes and gaps
 
 ## Templates
