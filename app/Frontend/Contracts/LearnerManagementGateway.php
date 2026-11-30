@@ -15,7 +15,7 @@ interface LearnerManagementGateway
     /**
      * @return list<array<string, mixed>>
      */
-    public function list(): array;
+    public function list(?string $search = null): array;
 
     /**
      * @param  array<string, mixed>  $data
