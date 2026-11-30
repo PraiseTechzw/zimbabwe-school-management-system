@@ -20,6 +20,7 @@ All content is **PROPOSED / EVIDENCE-IN-PROGRESS** until the Product Owner expli
 | [risks.md](risks.md) | Discovery and evidence risks |
 | [proposed-workflows.md](proposed-workflows.md) | PROPOSED workflows, not approved processes |
 | [stakeholder-interview-questions.md](stakeholder-interview-questions.md) | Interview guide; **no interviews conducted in this milestone** |
+| [interview-programme.md](interview-programme.md) | Interview programme, sampling, consent and evidence handling; **plan only, no interviews conducted** |
 | [requirement-candidates.md](requirement-candidates.md) | PROPOSED functional requirement candidates |
 | [non-functional-requirements.md](non-functional-requirements.md) | PROPOSED non-functional requirement candidates |
 | [data-concepts.md](data-concepts.md) | PROPOSED data concepts, not a schema |
