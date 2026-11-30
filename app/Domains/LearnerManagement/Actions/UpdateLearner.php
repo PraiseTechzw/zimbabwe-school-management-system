@@ -22,23 +22,28 @@ final class UpdateLearner
      */
     public function execute(School $school, Learner $learner, array $data): Learner
     {
-        $validated = Validator::make(array_merge([
-            'full_name' => $learner->full_name,
-            'date_of_birth' => $learner->date_of_birth,
-            'class_offering_id' => $learner->class_offering_id,
-        ], $data), [
-            'full_name' => LearnerRules::fullName(),
-            'date_of_birth' => LearnerRules::dateOfBirth(),
-            'class_offering_id' => LearnerRules::classOffering(),
-        ])->validate();
-
-        $name = trim((string) $validated['full_name']);
-        $dateOfBirth = isset($validated['date_of_birth']) ? (string) $validated['date_of_birth'] : null;
-        $offeringId = isset($validated['class_offering_id']) ? (int) $validated['class_offering_id'] : null;
-
-        return DB::transaction(function () use ($school, $learner, $name, $dateOfBirth, $offeringId): Learner {
+        return DB::transaction(function () use ($school, $learner, $data): Learner {
             $this->lockLearnerSchool($school);
+
+            // The model may have been loaded before the school lock was held.
+            // Refresh it so omitted fields and the audit snapshot use the
+            // latest committed values, not a stale instance.
+            $learner->refresh();
             $this->assertOwnedBySchool($school, $learner);
+
+            $validated = Validator::make(array_merge([
+                'full_name' => $learner->full_name,
+                'date_of_birth' => $learner->date_of_birth,
+                'class_offering_id' => $learner->class_offering_id,
+            ], $data), [
+                'full_name' => LearnerRules::fullName(),
+                'date_of_birth' => LearnerRules::dateOfBirth(),
+                'class_offering_id' => LearnerRules::classOffering(),
+            ])->validate();
+
+            $name = trim((string) $validated['full_name']);
+            $dateOfBirth = isset($validated['date_of_birth']) ? (string) $validated['date_of_birth'] : null;
+            $offeringId = isset($validated['class_offering_id']) ? (int) $validated['class_offering_id'] : null;
 
             if ($offeringId !== null) {
                 $this->resolvePlacement($school, $offeringId);

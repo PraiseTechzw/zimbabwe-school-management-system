@@ -44,6 +44,30 @@ Re-run from the isolated worktree after that merge:
 
 The higher test count reflects slices merged into `main` since the original `40d6c0f` run; the learner suite itself is unchanged.
 
+## Review follow-up (2026-11-30)
+
+The unresolved CodeRabbit threads were checked against the current code. Six were still valid and were fixed:
+
+- `UpdateLearner` refreshes the model after the school lock, so omitted fields and the audit snapshot use committed state rather than a stale instance. A regression test simulates a stale unsaved instance.
+- Learner search now escapes `!`, `%` and `_` and uses `ESCAPE '!'`, which is portable between SQLite and MySQL. A regression test asserts the generated SQL and a literal `!` match. A direct MySQL 8 probe on the isolated `zimschool-learner` database returned `1` for the equivalent bound pattern.
+- Relative links in the learner module spec resolve within `docs`.
+- `LM-D-04` now records that the active-offering guard is configurable via `learner-management.require_active_placement` and enabled by default.
+- `LM-D-06` lists all snapshot fields: `status`, `full_name_present`, `date_of_birth_present` and nullable `class_offering_id`.
+- Source `LRN-S04` is titled with its verified instrument name from the linked PDF: Cyber and Data Protection (Licensing of Data Controllers and Appointment of Data Protection Officers) Regulations, 2024, SI 155 of 2024.
+
+The remaining thread about distinguishing an omitted placement from an explicitly submitted retired/inactive offering is deliberately not decided here: `LM-U-11` is an open owner policy question and the PR asks that policy decisions be left to a human. Current behavior is unchanged for that case.
+
+Re-run after these changes:
+
+| Command | Exit code | Result |
+| --- | --- | --- |
+| `php artisan test` | `0` | `356 passed (1545 assertions)` |
+| `./vendor/bin/pint --test` | `0` | passed |
+| `./vendor/bin/phpstan analyse --no-progress --memory-limit=1G` | `0` | no errors |
+| `composer audit --locked` | `0` | no security vulnerability advisories found |
+| `docker compose -f docker-compose.yml config -q` | `0` | valid Compose configuration |
+| `COMPOSE_PROJECT_NAME=zimschool-learner make verify` | `0` | all Docker quality gates passed; `356 passed (1545 assertions)` in `32.22s` |
+
 ## MySQL migration and schema probe
 
 `php artisan migrate --force` ran 22 migrations on the isolated MySQL database. All reported `DONE`, including `2026_11_28_000006_create_learners_table`. `php artisan migrate:status` reports all 22 migrations as `[1] Ran`.

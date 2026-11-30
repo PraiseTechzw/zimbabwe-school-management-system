@@ -40,11 +40,13 @@ final class LearnerController extends Controller
         $query = Learner::query()->forCurrentSchool();
 
         if ($search !== null) {
-            $escaped = addcslashes(Str::lower($search), '\\%_');
+            // Use "!" rather than "\" so the same SQL is portable between
+            // SQLite and MySQL without relying on backslash escape modes.
+            $escaped = str_replace(['!', '%', '_'], ['!!', '!%', '!_'], Str::lower($search));
 
             $query->where(function ($nested) use ($escaped): void {
-                $nested->whereRaw("LOWER(full_name) LIKE ? ESCAPE '\\'", ['%'.$escaped.'%'])
-                    ->orWhereRaw("LOWER(learner_reference) LIKE ? ESCAPE '\\'", ['%'.$escaped.'%']);
+                $nested->whereRaw("LOWER(full_name) LIKE ? ESCAPE '!'", ['%'.$escaped.'%'])
+                    ->orWhereRaw("LOWER(learner_reference) LIKE ? ESCAPE '!'", ['%'.$escaped.'%']);
             });
         }
 

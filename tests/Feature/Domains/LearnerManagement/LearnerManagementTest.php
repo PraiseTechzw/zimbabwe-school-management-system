@@ -15,6 +15,7 @@ use App\Domains\School\Models\School;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 uses(RefreshDatabase::class);
@@ -133,6 +134,31 @@ it('updates only writable fields and clears nullable values', function (): void 
         ->and($cleared->full_name)->toBe('Corrected Name');
 });
 
+it('reloads the learner after the school lock before applying an update', function (): void {
+    $school = School::factory()->create();
+    $learner = app(RegisterLearner::class)->execute($school, learnerData([
+        'full_name' => 'Stored Name',
+        'date_of_birth' => '2010-01-02',
+    ]));
+
+    // Simulate an instance loaded before another write committed: its local
+    // values are stale but have not been saved.
+    $stale = Learner::query()->findOrFail($learner->id);
+    $stale->forceFill([
+        'full_name' => 'Uncommitted Stale Name',
+        'date_of_birth' => '1999-12-31',
+    ]);
+
+    $updated = app(UpdateLearner::class)->execute($school, $stale, [
+        'full_name' => '  Corrected Name  ',
+    ]);
+
+    expect($updated->is($stale))->toBeTrue()
+        ->and($updated->full_name)->toBe('Corrected Name')
+        ->and($updated->date_of_birth)->toBe('2010-01-02')
+        ->and(Learner::query()->findOrFail($learner->id)->date_of_birth)->toBe('2010-01-02');
+});
+
 it('refuses placements that are foreign or inactive and leaves no partial record', function (): void {
     $school = School::factory()->create();
     $other = School::factory()->create();
@@ -213,6 +239,31 @@ it('escapes SQL wildcard characters in the learner search term', function (): vo
         ->getJson('/api/learners?search=%25')
         ->assertOk()
         ->assertJsonPath('learners.total', 0);
+});
+
+it('uses a portable SQL escape character for learner search', function (): void {
+    $school = School::factory()->create();
+    $user = learnerApiUser($school);
+
+    $this->actingAs($user)
+        ->postJson('/api/learners', learnerData(['full_name' => 'Alpha! Learner']))
+        ->assertCreated();
+
+    DB::flushQueryLog();
+    DB::enableQueryLog();
+
+    $this->actingAs($user)
+        ->getJson('/api/learners?search=%21')
+        ->assertOk()
+        ->assertJsonPath('learners.total', 1)
+        ->assertJsonPath('learners.data.0.full_name', 'Alpha! Learner');
+
+    $sql = collect(DB::getQueryLog())->pluck('query')
+        ->first(fn (string $query): bool => str_contains($query, 'LIKE ? ESCAPE'));
+
+    expect($sql)->toBeString()
+        ->toContain("ESCAPE '!'")
+        ->not->toContain("ESCAPE '\\'");
 });
 
 it('updates a learner through the API without changing server-owned fields', function (): void {
