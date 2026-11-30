@@ -19,6 +19,8 @@ final class LearnerManagement extends Component
 
     public string $classOfferingId = '';
 
+    public string $search = '';
+
     public string $successMessage = '';
 
     public string $errorMessage = '';
@@ -28,12 +30,12 @@ final class LearnerManagement extends Component
 
     public function mount(LearnerManagementGateway $gateway): void
     {
-        $this->learners = $gateway->list();
+        $this->learners = $gateway->list($this->search);
     }
 
     public function render(LearnerManagementGateway $gateway, FrontendDataProvider $data): View
     {
-        $this->learners = $gateway->list();
+        $this->learners = $gateway->list($this->search);
 
         return view('livewire.learner-management', [
             'user' => $data->user(),

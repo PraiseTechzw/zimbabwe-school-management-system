@@ -9,6 +9,10 @@
         <div class="mt-2 text-red-700">{{ $errorMessage }}</div>
     @endif
 
+    <div class="mt-4">
+        <input type="search" wire:model.live.debounce.300ms="search" placeholder="Search learners" class="border px-2 py-1" />
+    </div>
+
     <form wire:submit="create" class="mt-4 space-y-2">
         <input type="text" wire:model="fullName" placeholder="Full name" class="border px-2 py-1" />
         <input type="date" wire:model="dateOfBirth" class="border px-2 py-1" />
