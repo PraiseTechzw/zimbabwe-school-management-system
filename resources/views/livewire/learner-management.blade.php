@@ -5,9 +5,7 @@
     @if ($successMessage !== '')
         <div class="mt-2 text-green-700" role="status">{{ $successMessage }}</div>
     @endif
-    @if ($errorMessage !== '')
-        <div class="mt-2 text-red-700" role="alert">{{ $errorMessage }}</div>
-    @endif
+    <x-error-banner :message="$errorMessage" />
 
     <div class="mt-4">
         <input type="search" wire:model.live.debounce.300ms="search" placeholder="Search learners" class="border px-2 py-1" aria-label="Search learners" />
@@ -32,7 +30,7 @@
     @endif
 
     @if (empty($learners))
-        <p class="mt-6 text-gray-500">No learners found.</p>
+        <x-empty-state message="No learners found." />
     @else
         <table class="mt-6 w-full border">
             <thead>
