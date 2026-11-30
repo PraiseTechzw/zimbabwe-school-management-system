@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Domains\LearnerManagement\Models\Learner;
 use App\Domains\School\Context\SchoolContext;
 use App\Domains\School\Models\School;
 use App\Livewire\LearnerManagement;
@@ -55,4 +56,19 @@ it('registers a learner through the screen', function (): void {
         'full_name' => 'Tariro Moyo',
         'status' => 'registered',
     ]);
+});
+
+it('filters learners by search term', function (): void {
+    $school = School::factory()->create();
+    learnerScreenActor($school);
+
+    $offering = null;
+    foreach (['Alpha Learner', 'Beta Learner'] as $name) {
+        Learner::factory()->for($school)->create(['full_name' => $name]);
+    }
+
+    Livewire::test(LearnerManagement::class)
+        ->set('search', 'Alpha')
+        ->assertSee('Alpha Learner')
+        ->assertDontSee('Beta Learner');
 });
