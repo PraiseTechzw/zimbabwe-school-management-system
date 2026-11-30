@@ -34,6 +34,16 @@
 | U-16 | What official onboarding steps and evidence are required to open a school? | Education Act (OPS-02) + indexed MoPSE snippets (OPS-03/OPS-04); exact extracts unverified | Original MoPSE PDFs and process documentation |
 | U-17 | Does one deployment serve multiple schools, and under what data-access boundaries? | Evidence supports multi-school data flow, not a tenancy design | Product Owner decision + ADR |
 
+## Admissions
+
+| ID | Question | Evidence status | Needed to resolve |
+| --- | --- | --- | --- |
+| U-20 | What application-reference syntax and identifier ownership apply? | One school reports an application number (ADM-02); ADM-01 uses centre/candidate credentials; no national syntax found; U-07 remains open | Official source or Product Owner decision that the current `ADM-<year>-<sequence>` value is internal only (`P1-R20`, #53) |
+| U-21 | Which application stages should the platform model? | Divergent single-school stages in ADM-03–ADM-06; current statuses cover intake/outcome only | Stakeholder interviews (`P1-R19`) and Product Owner decision on offer, waiting-list, assessment, acceptance and registration states |
+| U-22 | What intake calendar and deadlines apply? | School-specific dates in ADM-03–ADM-06; no universal admissions calendar found | Official circular where applicable; per-school configuration decision |
+| U-23 | What applicant/guardian data, consent basis and retention apply to unsuccessful applications? | ADM-02–ADM-06 field examples; LAW-02/REG-02 give general child-data duties but no admissions-specific rule | Legal review, U-15 decision and Product Owner approval |
+| U-24 | Is EMAP a required integration, a parallel process or a Form 1-boarding-only flow? | Public portal evidence only (ADM-01) | MoPSE/EMAP process documentation and Product Owner decision |
+
 ## Process
 
 | ID | Question | Evidence status | Needed to resolve |
@@ -61,4 +71,4 @@ These IDs are introduced by [Findings 07 — learner records](findings/07-learne
 
 ## Handling rule
 
-Every unresolved question remains open until a source is added to the [source register](source-register.md) and the corresponding finding is updated with a source ID. An interview answer must be classified **INTERVIEW VALIDATED**, not promoted to OFFICIAL by assumption.
+Every unresolved question remains open until a source is added to the [source register](source-register.md) and the corresponding finding is updated with a source ID. An interview answer must be classified **INTERVIEW VALIDATED**, not promoted to OFFICIAL by assumption. A single-school admissions practice (ADM-02–ADM-06) does not answer U-20–U-24 without an official source, interview validation or a recorded Product Owner decision.

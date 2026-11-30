@@ -77,7 +77,18 @@
 | OPS-09 | Country Economic Update: Electrifying Zimbabwe's Growth Through Reliable and Universal Energy Access | World Bank | https://www.worldbank.org/en/country/zimbabwe/publication/country-economic-update-electrifying-zimbabwe-s-growth-through-reliable-and-universal-energy-access | RESEARCH (multilateral) | Fetched; published 13 Dec 2023 |
 | OPS-10 | Disaster Risk Management and Resilience in Schools Manual | UNICEF Zimbabwe / MoPSE-aligned | https://www.unicef.org/zimbabwe/reports/disaster-risk-management-and-resilience-schools-manual | OFFICIAL (guidance) | Fetched; school safety/emergency guidance, **not** an IT backup standard |
 
-## F. Learner record discovery (access date 2026-11-28)
+## F. Admissions application targeted discovery
+
+| ID | Title | Publisher | URL | Class | Fetch / reliability note |
+| --- | --- | --- | --- | --- | --- |
+| ADM-01 | Form 1 Boarding Enrolment portal (2027) | MoPSE-branded EMAP portal | http://www.emap.co.zw/Form1Enrol | OFFICIAL | Fetched; public page only. Shows candidate credentials, limited school choices and a school-head entry point; no published field schema, reference syntax or integration contract |
+| ADM-02 | Chibi High School admissions | Chibi High School | https://www.chibihigh.ac.zw/admissions | DOCUMENTED PRACTICE | Fetched; one school. Online application number, applicant/birth/guardian/previous-school fields, optional class/session and application outcome |
+| ADM-03 | Hillcrest Schools admissions process | Hillcrest Schools | https://www.hillcrestschools.co.zw/forms.html | DOCUMENTED PRACTICE | Fetched; one school group. Online form, official form, registration fee, assessment, references/interviews and entry-point-specific deadlines |
+| ADM-04 | SeNgoda College application process | SeNgoda College | https://sengodacollege.ac.zw/application-process | DOCUMENTED PRACTICE | Fetched; one school. Form, fee, document checklist, assessment/placement test, offer, acceptance fee, induction and waiting list |
+| ADM-05 | Tafara 1 High School admissions | Tafara 1 High School | https://www.tafara1highschool.ac.zw/admissions | DOCUMENTED PRACTICE | Fetched; one school. Application/exams → offer → registration → orientation, with entry-point-specific document lists |
+| ADM-06 | Whitestone School admissions | Whitestone School | https://www.whitestoneschool.co.zw/index.php/admissions.html | DOCUMENTED PRACTICE | Fetched; one school. Form, documents, fee, waiting-list database, acceptance letter, transfer letter and desk fee |
+
+## G. Learner record discovery (access date 2026-11-28)
 
 | ID | Title | Publisher | URL | Class | Fetch / reliability note |
 | --- | --- | --- | --- | --- | --- |
@@ -98,4 +109,6 @@ Sources not verified during learner-record discovery: MoPSE `mopse.gov.zw` PDFs 
 - Source OFF-08 needs a full URL before any implementation decision relies on it.
 - Sources OPS-03 and OPS-04 are indexed-snippet only; obtain the PDFs before quoting exact wording.
 - Sources marked "Indexed" require original-document verification before they support an approved requirement.
+- ADM-02–ADM-06 are single-school instances; they support documented practice only and must not be promoted to a national admissions rule.
+- ADM-01 publishes a Form 1 boarding portal, not an application schema or integration contract; integration remains unresolved (U-24).
 - No interview sources exist: **INTERVIEW VALIDATED is currently empty by design.**

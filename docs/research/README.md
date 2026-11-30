@@ -14,6 +14,7 @@ All content is **PROPOSED / EVIDENCE-IN-PROGRESS** until the Product Owner expli
 | [findings/03-calendar-and-access.md](findings/03-calendar-and-access.md) | Topics 7–12: calendars, stakeholders, auth, RBAC, delegation, audit |
 | [findings/04-configuration-and-operations.md](findings/04-configuration-and-operations.md) | Topics 13, 14, 16, 17, 18: configuration, isolation, connectivity, resilience, onboarding |
 | [findings/05-privacy-and-legislation.md](findings/05-privacy-and-legislation.md) | Topic 15: privacy and applicable law |
+| [findings/06-admissions.md](findings/06-admissions.md) | Targeted admissions evidence and `P1-R20` (#53) decision request |
 | [conflicting-evidence.md](conflicting-evidence.md) | Contradictions between sources |
 | [unresolved-questions.md](unresolved-questions.md) | Questions requiring interviews or further evidence |
 | [risks.md](risks.md) | Discovery and evidence risks |

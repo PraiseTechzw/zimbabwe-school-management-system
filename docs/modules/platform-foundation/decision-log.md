@@ -31,7 +31,6 @@ The proposed specification and research documents were merged into `main` as PR 
 | D-07 | **Unresolved** | No branch-protection governance change is relied upon by implementation. | `P1-G02` (#32) remains open. Required approvals stay as currently configured; CI remains mandatory. |
 | D-08 | **Recorded / superseded** | The no-implementation rule was respected through discovery. The Product Owner's later direct implementation instruction is treated as the gate release for this execution phase. | Future gates should be recorded on `P1-G01`; the GitHub issue comment was not used as the sole authority for this decision. |
 | D-09 | **Implemented / provisional catalogue** | Slice 5 implements a school-scoped settings mechanism with typed values, explicit allow-lists, provenance and prior-version snapshots. The catalogue is limited to framework-supported `locale` and `timezone` defaults. | Issue #38 confirms the mechanism but not a catalogue; U-13 remains unresolved. Currency, terminology, attendance, finance, calendar, structure and module settings are not inferred from PROPOSED candidates. Full audit events remain with #40 and permissions with #37. |
-
 ## Proposed decisions awaiting owner approval (B-06 — not approved)
 
 These entries map to the **B-04 review's** D-05/D-06 (risks B04-O05/B04-O06) and use namespaced IDs because the `D-05`/`D-06` rows above mean something unrelated. They record proposals only: no event schema, actor semantics or policy is accepted, and no implementation is authorised. Evidence and alternatives are in [../../reports/b06-audit-policy-decision-brief.md](../../reports/b06-audit-policy-decision-brief.md).
@@ -55,6 +54,15 @@ These entries are namespaced so they cannot be confused with the merged Phase 1 
 | LM-D-06 | **PROPOSED** | Audit writes with scalar `status`, presence flags for `full_name` and `date_of_birth`, and the nullable scalar `class_offering_id` in before/after snapshots; do not audit reads or copy names, dates of birth, references or deletion events. | LRN-F4 privacy minimisation; no retention policy is asserted. The snapshot fields are listed in the module and API specifications; the field set remains an owner decision. |
 | LM-D-07 | **PROPOSED** | Defer deletion, retention, portability, consent/DPIA and data-subject workflows. | LM-U-04/05/06/10 remain open. No export or delete endpoint is added. |
 | LM-D-08 | **PROPOSED** | Use a restrictive composite FK for an occupied placement; clear the placement before deleting the offering. | `nullOnDelete` on the composite key could null the non-nullable `school_id` on some engines. LM-U-11 remains open; this is not an approved offering-lifecycle policy. |
+
+## Admissions application foundation (PROPOSED; research in progress — P1-R20)
+
+These entries are namespaced. The foundation was implemented under a direct instruction as a limited exception to D-01 and remains PROPOSED. Targeted discovery is now filed as `P1-R20` (#53); the Product Owner decision (retain / amend / retire) is open.
+
+| ID | Status | Decision | Rationale / consequence |
+| --- | --- | --- | --- |
+| D-10 | **Implemented / direct instruction; PROPOSED domain rules** | A narrow school-scoped admissions application foundation is implemented. Application fields, reference format and workflow are explicit engineering defaults, not verified Zimbabwean admissions requirements. | A direct backend instruction authorised this slice despite the D-01 admissions exclusion; the exception is limited to this slice. Targeted discovery is now filed as `P1-R20` (#53). `GradeLevel` is unavailable on the chosen base, so level/grade/intake values are non-canonical free text; no learner or enrolment record is created. Permissions remain #37 and audit events remain #40. |
+| D-11 | **Decision requested / open** | Retain the admissions foundation as an internal PROPOSED draft register until the Product Owner selects retain, amend or retire. No enrolment, learner creation or wider admissions scope is authorised. | Targeted review added one official Form 1 portal source (ADM-01) and five single-school practice sources (ADM-02–06), but no national application schema, status lifecycle, reference syntax or interview-validated requirement. Evidence and options are in [06-admissions.md](../../research/findings/06-admissions.md) and #53; permissions remain #37 and audit remains #40. |
 
 ## Standing constraints
 
@@ -116,4 +124,14 @@ These entries are namespaced so they cannot be confused with the merged Phase 1 
 - Calendar year/period, academic structure and school settings create/update actions emit configuration audit events inside their existing transactions. This is the integration pattern for later modules, not an expansion of audit scope.
 - B-05 closes the append-only builder bypass (`updateOrInsert`, `upsert`, `truncate`) and covers school settings writes. It does not alter D-01–D-11 from the B-04 review; authentication, role changes, CLI bootstrap, tenant switching and Livewire reads remain owner decisions.
 - Read access is exposed only as a server-side, school-scoped query action. HTTP retrieval is deferred until roles/permissions exist; retention, legal hold and raw-SQL tamper controls remain owner decisions. See [audit-trail.md](audit-trail.md).
+
+## Admissions foundation (PROPOSED; research in progress — P1-R20)
+
+- This slice is a limited exception to D-01 made by direct instruction. It does not create a learner record, enrolment, placement, class/stream assignment, document store, fee record or audit subsystem, and it does not widen the settings catalogue.
+- At implementation time there was no admissions issue, approved requirement, research finding or interview evidence for an application workflow, reference format or intake process. Every admissions-specific rule remains PROPOSED; targeted evidence and the pending decision gate are now recorded in `P1-R20` (#53) and [06-admissions.md](../../research/findings/06-admissions.md).
+- Applications are school-owned through `forSchool()`/`forCurrentSchool()`. Client `school_id` is prohibited; `X-School-Id` can only select among authenticated memberships. Foreign applications return `404`, and cross-school academic-year references return a generic `422`.
+- `AcademicYear` is reused from the existing calendar domain. `GradeLevel` is not present on the chosen base, so intended level/grade/intake are optional non-canonical labels rather than a new structure table or hard-coded grade catalogue.
+- The status catalogue and transitions live in `config/admissions.php`. Submission and decision timestamps are workflow metadata, not authorisation or audit events.
+- Writes are validated at both the FormRequest and domain boundaries, run in transactions, lock the school row and target rows, and rely on database unique constraints as the final guard. Internal administrative notes have no HTTP surface because #37 is absent.
+- Tenant JSON sends `no-store` and `Vary: X-School-Id, school_id`. See [admissions.md](admissions.md), [admissions-workflow.md](admissions-workflow.md), the [Admissions API](../../api/admissions.md), and the [admissions evidence/decision gate](../../research/findings/06-admissions.md) for the full mechanism and unresolved requirements.
 
