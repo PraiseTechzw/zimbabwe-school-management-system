@@ -18,7 +18,7 @@ final class DomainLearnerManagementGateway implements LearnerManagementGateway
         private readonly UpdateLearner $updateAction,
     ) {}
 
-    public function list(?string $search = null): array
+    public function list(?string $search = null, int $page = 1, int $perPage = 25): array
     {
         $school = $this->context->assertCurrent();
 
@@ -32,11 +32,15 @@ final class DomainLearnerManagementGateway implements LearnerManagementGateway
             });
         }
 
-        return $query
-            ->orderByDesc('id')
-            ->get()
-            ->map(fn (Learner $learner): array => $this->payload($learner))
-            ->all();
+        $paginator = $query->orderByDesc('id')->paginate($perPage, ['*'], 'page', $page);
+
+        return [
+            'items' => $paginator->getCollection()->map(fn (Learner $learner): array => $this->payload($learner))->all(),
+            'page' => $paginator->currentPage(),
+            'last_page' => $paginator->lastPage(),
+            'total' => $paginator->total(),
+            'per_page' => $paginator->perPage(),
+        ];
     }
 
     public function create(array $data): array
